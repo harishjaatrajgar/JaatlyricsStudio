@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jaat Lyrics Studio – Haryanvi Music Player</title>
+<meta name="claude:search" content="Jaat Lyrics Studio is a Haryanvi music website styled like a streaming app. It has a playlist of popular Jaat songs that play through embedded YouTube videos, a now-playing card with next and previous controls, desi status lines to copy and share, and a premium section for original content. Warm cream and orange design with dark mode.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Space+Grotesk:wght@500;700&family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7f0;--panel:#fff;--soft:#f1ebe0;--ink:#1c1712;--mute:#7a6f60;--line:#e7dfd0;--acc:#e8590c;--acc2:#f59f00;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0d0b;--panel:#1a1613;--soft:#241e19;--ink:#f6efe4;--mute:#a89b88;--line:#2e2620;--acc:#ff7a2f;--acc2:#ffc247;--on:#0f0d0b}}
+:root[data-theme="dark"]{--bg:#0f0d0b;--panel:#1a1613;--soft:#241e19;--ink:#f6efe4;--mute:#a89b88;--line:#2e2620;--acc:#ff7a2f;--acc2:#ffc247;--on:#0f0d0b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'Poppins','Hind',sans-serif;padding-bottom:84px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}.w{max-width:1000px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:62px}
+.logo{font-family:'Playfair Display',serif;font-weight:800;font-size:22px;text-decoration:none}.logo i{color:var(--acc);font-style:italic}
+.nl{display:flex;gap:22px;font:500 14px 'Space Grotesk',sans-serif;color:var(--mute)}.nl a{text-decoration:none}.nl a:hover{color:var(--acc)}
+.hero{padding:54px 0 28px;animation:up .8s both}
+.tag{font:700 12px 'Space Grotesk';letter-spacing:.16em;color:var(--acc);text-transform:uppercase}
+.hero h1{font:800 clamp(38px,8vw,72px)/1.05 'Playfair Display',serif;margin:10px 0 14px;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);max-width:520px;margin:0}
+.hi{font-family:'Hind',sans-serif;margin-top:6px!important}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.np{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;margin:26px 0 40px;animation:up .9s .15s both}
+@media(max-width:760px){.np{grid-template-columns:1fr}.nl{display:none}}
+.vid{position:relative;aspect-ratio:16/9;background:#000;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(232,89,12,.18)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.info{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.info h2{font:700 26px/1.2 'Space Grotesk';margin:4px 0}.info .ar{color:var(--mute)}
+.ctl{display:flex;align-items:center;gap:12px}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:16px;cursor:pointer;transition:.2s}.ib:hover{transform:scale(1.08);border-color:var(--acc)}
+.ib.p{width:54px;height:54px;background:var(--acc);color:var(--on);border:0}
+.eq{display:flex;gap:3px;align-items:flex-end;height:18px}.eq b{width:4px;background:var(--acc);border-radius:2px;animation:eq 1s infinite ease-in-out}
+.eq b:nth-child(2){animation-delay:.2s}.eq b:nth-child(3){animation-delay:.4s}.eq b:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+.note{font-size:12px;color:var(--mute)}
+h2.s{font:700 28px 'Playfair Display',serif;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 18px}
+.pl{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.tr{display:grid;grid-template-columns:34px 52px 1fr auto;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s;opacity:0;animation:up .6s forwards}
+.tr:last-child{border:0}.tr:hover{background:var(--soft)}.tr.on{background:var(--soft)}
+.n{color:var(--mute);font:500 14px 'Space Grotesk';text-align:center}
+.cv{width:52px;height:52px;border-radius:10px;display:grid;place-items:center;color:#fff;font:800 22px 'Playfair Display'}
+.tn{font-weight:600;line-height:1.3}.ta{font-size:13px;color:var(--mute)}
+.lk{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+section{padding:44px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab,.btn{font:500 14px 'Poppins',sans-serif;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 16px;text-decoration:none;transition:.2s}
+.tab.on,.btn.a{background:var(--acc);border-color:var(--acc);color:var(--on)}.btn:hover,.tab:hover{border-color:var(--acc)}
+.st{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.st p{margin:0;font:400 18px 'Hind',sans-serif}
+.prem{border-radius:22px;padding:38px 28px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1c1712}
+.prem h2{font:800 32px 'Playfair Display',serif;margin:0 0 10px}.prem ul{margin:0 0 20px;padding-left:20px}
+.prem .btn{background:#1c1712;color:#fff;border-color:#1c1712}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);z-index:12;padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar .w{display:flex;align-items:center;gap:14px;height:64px}
+.bar .m{flex:1;min-width:0}.bar .m b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.bar .m span{font-size:12px;color:var(--mute)}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;padding:20px;z-index:30}#md.on{display:grid}
+#md div{background:var(--panel);border-radius:16px;padding:26px;max-width:380px}#md h3{font:700 22px 'Playfair Display';margin:0 0 6px}#md p{color:var(--mute);margin:0 0 16px}
+#t{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(90px);background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:999px;font-size:13px;transition:.25s;z-index:40}#t.on{transform:translateX(-50%)}
+.eqs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.eqs label{font:500 13px 'Space Grotesk';color:var(--mute)}input[type=range]{padding:0;border:0;accent-color:var(--acc);margin:8px 0 0}select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:14px 'Poppins'}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:8px}.feat div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;font:600 14px 'Poppins';transition:.25s;animation:up .7s both}.feat div:hover{transform:translateY(-4px);border-color:var(--acc)}.feat b{display:block;font-size:22px;margin-bottom:4px}.feat span{display:block;font:400 12px 'Poppins';color:var(--mute)}
+.stage{perspective:700px;height:150px;display:grid;place-items:center}.card3d{width:120px;height:120px;position:relative;transform-style:preserve-3d;animation:spin 7s linear infinite}.card3d:hover{animation-play-state:paused}
+.face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:8px;box-shadow:0 14px 30px rgba(0,0,0,.35)}.face i{font:normal 800 34px 'Playfair Display'}.face span{font:600 11px/1.2 'Poppins';margin-top:4px}.bk{transform:rotateY(180deg);background:linear-gradient(135deg,#1c1712,#e8590c);font:800 17px/1.15 'Playfair Display'}.bk small{font:600 9px 'Space Grotesk';letter-spacing:.16em;text-transform:uppercase;color:#ffc247;margin-bottom:4px}
+@keyframes spin{from{transform:rotateY(0) rotateX(-8deg)}to{transform:rotateY(360deg) rotateX(-8deg)}}
+footer{padding:24px 0 30px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="logo" href="#top">Jaat <i>Lyrics</i> Studio</a><div class="nl"><a href="#play">Player</a><a href="#status">Status</a><a href="#premium">Premium</a></div></div></nav>
+
+<header class="hero" id="top"><div class="w">
+<div class="tag">Haryanvi Music · Lyrics · Culture</div>
+<h1>Where the desi beat <span>never stops</span></h1>
+<p>Play popular Jaat anthems, copy original status lines and explore Haryanvi culture. The official home of the Jaat Lyrics Studio channel.</p>
+<p class="hi">हरियाणवी गाने, स्टेटस और देसी अंदाज़ एक जगह।</p>
+</div></header>
+
+<div class="w"><div class="tag" style="margin-bottom:12px">Features</div><div class="feat"><div><b>▶</b>YouTube player<span>Tap play inside the video</span></div><div><b>🎚</b>Equalizer<span>Bass, mid, treble</span></div><div><b>🔒</b>Lock-screen controls<span>For your own songs</span></div><div><b>⏳</b>Sleep timer<span>15, 30, 60 min</span></div><div><b>🔍</b>Search<span>Songs and artists</span></div><div><b>📜</b>Full playlists<span>Paste any YouTube list</span></div></div></div>
+<main class="w" id="play">
+<div class="np">
+<div class="vid"><iframe id="fr" title="Now playing" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="info">
+<div><div class="tag">Now playing</div><h2 id="nt">–</h2><div class="ar" id="na"></div></div>
+<div class="stage"><div class="card3d" id="c3"><div class="face fr" id="c3f"><i>♪</i><span id="c3t"></span></div><div class="face bk"><small>Official</small>Jaat Lyrics<br>Studio</div></div></div><div class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+<div class="ctl"><button class="ib" id="pv" aria-label="Previous">⏮</button><button class="ib p" id="pp" aria-label="Play">▶</button><button class="ib" id="nx" aria-label="Next">⏭</button><button class="ib" id="sh" aria-label="Shuffle">⇄</button></div>
+<div class="row"><a class="btn a" id="yt" target="_blank" rel="noopener">▶ Play on YouTube ↗</a></div>
+<div class="note">If the video stays black or silent, tap "Play on YouTube" above. It always works. For better sound, use the ⚙ gear inside the video.</div>
+</div></div>
+
+<h2 class="s">Playlist Library · 850+ songs</h2><p class="sub">Tap a playlist to load it in the player above. Each one plays straight from YouTube.</p><div class="grid" id="pg" style="margin-bottom:34px"></div>
+<h2 class="s">Playlist · By category</h2><p class="sub">Tap any song to play it.</p><input id="qs" type="search" placeholder="Search songs or artists…" style="margin-bottom:14px">
+<div class="pl" id="pl"></div>
+
+<section id="yl"><h2 class="s">Load a full YouTube playlist</h2><p class="sub">Paste any YouTube playlist link. Hundreds or thousands of songs play right here, straight from YouTube.</p><div class="row"><input id="ylu" placeholder="https://www.youtube.com/playlist?list=..." style="flex:1;min-width:220px"><button class="btn a" id="ylb">Load</button></div></section>
+<section id="mine"><h2 class="s">My Music · Equalizer</h2><p class="sub">Add your own audio files (tracks you own). They play from your device, keep playing with the screen locked, and use the equalizer below.</p>
+<label class="btn a" for="af" style="display:inline-block">＋ Add songs</label><input id="af" type="file" accept="audio/*" multiple hidden>
+<audio id="au" controls playsinline style="width:100%;margin:14px 0"></audio>
+<div class="pl" id="ml"><div class="ta" style="padding:16px">No songs added yet.</div></div>
+<h3 style="font:700 20px 'Space Grotesk';margin:24px 0 10px">Equalizer</h3>
+<div class="tabs" id="pre"></div>
+<div class="eqs"><label>Bass<input id="e0" type="range" min="-12" max="12" value="0"></label><label>Mid<input id="e1" type="range" min="-12" max="12" value="0"></label><label>Treble<input id="e2" type="range" min="-12" max="12" value="0"></label></div>
+<div class="row" style="margin-top:16px;align-items:center"><span class="ta">Sleep timer</span><select id="sl2"><option value="0">Off</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select></div></section>
+<section id="status"><h2 class="s">Status library</h2><p class="sub">Original desi lines. Copy or send on WhatsApp.</p>
+<div class="tabs" id="tabs"></div><div id="sl"></div></section>
+
+<section id="premium"><div class="prem"><h2>Go Premium</h2>
+<ul><li>Exclusive original lyrics and shayari by Jaat Lyrics Studio</li><li>Premium status collections, ad-free</li><li>Early access to new releases</li></ul>
+<button class="btn" id="pb">Get Premium 🔒</button></div></section>
+</main>
+
+<footer><div class="w">© Jaat Lyrics Studio. Songs play through YouTube; all rights belong to their owners.</div></footer>
+
+<div class="bar"><div class="w"><div class="cv" id="bc" style="width:44px;height:44px;font-size:18px"></div><div class="m"><b id="bt"></b><span id="ba"></span></div><button class="ib" id="bp">⏮</button><button class="ib p" id="bn">⏭</button></div></div>
+<div id="md"><div><h3>Premium is coming soon</h3><p>Membership has not started yet. Subscribe to the YouTube channel to hear first.</p><div class="row"><a class="btn a" href="https://www.youtube.com/@jaat_lyrics_studio" target="_blank" rel="noopener">Subscribe</a><button class="btn" id="mc">Close</button></div></div></div>
+<div id="t"></div>
+
+<script>
+const S=[
+["bGRTBcRh5gg","Jaat","Khasa Aala Chahar"],["zpxBXYxQ2q8","Jaat (Official Video)","Sumit Parta"],["wInvGawzkfc","Jaat Gelya Yaari","Pardeep Boora"],["5RlXEvCp63k","Haryane Ka Jaat","Raju Punjabi"],["0AlTljsBaK4","Jaat","Rahul Puthi"],["vPYsz9qfpxE","Jaat (Music Video)","Sumit Parta"],["WNMSOWHlePY","Jaat Gelya Yaari","Pardeep Boora"],["aLqPVx2KeOw","Jaat (Lyrics Video)","Khasa Aala Chahar"],["8xxLPRID9Nc","रे देखी पनघट ऊपर गोरी","Meena Sharma · Saregama Haryanvi"],["dZ0ktNJo3mY","आधी सी ढलगी रात","Meena Sharma · Saregama Haryanvi"],["lHJjTQsjOWI","मेरी कड़के ले गई जान","Meena Sharma · Saregama Haryanvi"],["FUsiJzHhu5Y","लड़ गया लड़ गया","Meena Sharma · Saregama Haryanvi"],["ia2Lkti2ibg","मेरा भाई ते गया छुट्टी काट के","Meena Sharma · Saregama Haryanvi"],["18tF4ma2RtQ","कौन करेगी रहने वाली","Meena Sharma · Saregama Haryanvi"],["WVhKZDLuys0","आधी सी रात मेरी नींद","Meena Sharma · Saregama Haryanvi"]];
+const CT=i=>i<8?'Jaat Anthems':'Rasili Haryanvi Folk';
+const C=["#e8590c","#c2255c","#5f3dc4","#1971c2","#0c8599","#2f9e44","#e67700","#a61e4d"];
+const ST={"Attitude":["शेर अकेला ही चलै सै, भेड़ां के झुंड ना होया करदे।","जिगरा बड़ा राखिए, दिखावा छोटा।","आवाज़ ना करता मैं, काम बोलै सै मेरा।","नाम छोटा सै, पर धाक बड़ी सै।"],"Village":["खेत मैं पसीना, दिल मैं सुकून।","बड़ के नीचे की खाट, सबतै बड़ा राज महल।","चाहे कितणा ए दूर चल्या जा, गाम याद आवै सै।"],"Yaari":["यार वो जो बिना बोले समझ ले।","दुश्मन हज़ार भले, यार एक सच्चा चाहिए।","यारां की महफ़िल, सबतै बड़ी जन्नत।"],"Hustle":["मेहनत इतनी चुप करकै करो, कि सफलता शोर मचा दे।","रात लंबी सै, पर सुबह जरूर आवैगी।"]};
+const $=i=>document.getElementById(i);let cur=0,cat='Attitude',qf='';
+function toast(m){const t=$('t');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)}
+async function cp(s){try{await navigator.clipboard.writeText(s)}catch(e){const a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}toast('Copied ✓')}
+function list(){const p=$('pl');p.innerHTML='';S.forEach((s,i)=>{if(qf&&!(s[1]+' '+s[2]).toLowerCase().includes(qf))return;if(i===0||CT(i)!==CT(i-1)){const h=document.createElement('div');h.className='tag';h.style.cssText='padding:14px 16px 6px;background:var(--soft)';h.textContent=CT(i);p.appendChild(h)}const r=document.createElement('div');r.className='tr'+(i===cur?' on':'');r.style.animationDelay=(i*70)+'ms';
+r.innerHTML='<div class="n"></div><div class="cv"></div><div><div class="tn"></div><div class="ta"></div></div><div class="lk">▶ Play</div>';
+r.children[0].textContent=i===cur?'♪':i+1;r.children[1].style.background='linear-gradient(135deg,'+C[i%8]+',#1c1712)';r.children[1].textContent=s[1][0];
+r.querySelector('.tn').textContent=s[1];r.querySelector('.ta').textContent=s[2];r.onclick=()=>play(i,true);p.appendChild(r)})}
+function play(i,scroll){cur=(i+S.length)%S.length;const s=S[cur];
+$('fr').src='https://www.youtube-nocookie.com/embed/'+s[0]+'?rel=0&playsinline=1';
+$('nt').textContent=s[1];$('na').textContent=s[2];$('bt').textContent=s[1];$('ba').textContent=s[2];
+$('bc').style.background='linear-gradient(135deg,'+C[cur%8]+',#1c1712)';$('bc').textContent=s[1][0];$('c3f').style.background='linear-gradient(135deg,'+C[cur%8]+',#1c1712)';$('c3t').textContent=s[1];
+$('yt').href='https://www.youtube.com/watch?v='+s[0];list();if(scroll)window.scrollTo({top:0,behavior:'smooth'})}
+$('nx').onclick=$('bn').onclick=()=>play(cur+1);$('pv').onclick=$('bp').onclick=()=>play(cur-1);
+$('pp').onclick=()=>play(cur);$('sh').onclick=()=>{play(Math.floor(Math.random()*S.length));toast('Shuffled')};
+function status(){const t=$('tabs');t.innerHTML='';Object.keys(ST).forEach(k=>{const b=document.createElement('button');b.className='tab'+(k===cat?' on':'');b.textContent=k;b.onclick=()=>{cat=k;status()};t.appendChild(b)});
+const l=$('sl');l.innerHTML='';ST[cat].forEach(x=>{const r=document.createElement('div');r.className='st';r.innerHTML='<p></p><div class="row"><button class="btn">Copy</button><a class="btn" target="_blank" rel="noopener">WhatsApp</a></div>';
+r.querySelector('p').textContent=x;const[c,w]=r.querySelectorAll('.btn');c.onclick=()=>cp(x);w.href='https://wa.me/?text='+encodeURIComponent(x);l.appendChild(r)})}
+$('pb').onclick=()=>$('md').classList.add('on');$('mc').onclick=()=>$('md').classList.remove('on');
+$('qs').oninput=e=>{qf=e.target.value.trim().toLowerCase();list()};
+const au=$('au');let AC,F=[],ML=[],mi=-1;
+function eqInit(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();const sr=AC.createMediaElementSource(au);const lo=AC.createBiquadFilter(),md=AC.createBiquadFilter(),hi=AC.createBiquadFilter();lo.type='lowshelf';lo.frequency.value=200;md.type='peaking';md.frequency.value=1000;md.Q.value=1;hi.type='highshelf';hi.frequency.value=4000;sr.connect(lo);lo.connect(md);md.connect(hi);hi.connect(AC.destination);F=[lo,md,hi];applyEq()}catch(e){AC=null}}
+function applyEq(){[0,1,2].forEach(i=>{if(F[i])F[i].gain.value=+$('e'+i).value})}
+[0,1,2].forEach(i=>$('e'+i).oninput=applyEq);
+const PR={Flat:[0,0,0],'Bass Boost':[8,0,-1],Vocal:[-2,5,2],Treble:[-2,0,8]};
+(function(){const p=$('pre');Object.keys(PR).forEach(k=>{const b=document.createElement('button');b.className='tab';b.textContent=k;b.onclick=()=>{PR[k].forEach((v,i)=>$('e'+i).value=v);applyEq();p.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b))};p.appendChild(b)})})();
+function mlist(){const l=$('ml');l.innerHTML='';ML.forEach((m,i)=>{const r=document.createElement('div');r.className='tr'+(i===mi?' on':'');r.style.animationDelay=(i*50)+'ms';r.innerHTML='<div class="n"></div><div class="cv"></div><div><div class="tn"></div></div><div class="lk">▶ Play</div>';r.children[0].textContent=i===mi?'♪':i+1;r.children[1].style.background='linear-gradient(135deg,'+C[i%8]+',#1c1712)';r.children[1].textContent=m.n[0]||'♪';r.querySelector('.tn').textContent=m.n;r.onclick=()=>pl2(i);l.appendChild(r)})}
+function pl2(i){if(!ML.length)return;mi=(i+ML.length)%ML.length;$('fr').src='about:blank';eqInit();if(AC&&AC.state==='suspended')AC.resume();au.src=ML[mi].u;au.play().catch(()=>{});mlist();if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:ML[mi].n,artist:'Jaat Lyrics Studio'})}}
+if('mediaSession' in navigator){const ms=navigator.mediaSession;[['play',()=>au.play()],['pause',()=>au.pause()],['previoustrack',()=>pl2(mi-1)],['nexttrack',()=>pl2(mi+1)]].forEach(([a,f])=>{try{ms.setActionHandler(a,f)}catch(e){}})}
+au.onended=()=>pl2(mi+1);
+$('af').onchange=e=>{[...e.target.files].forEach(f=>ML.push({n:f.name.replace(/\.[^.]+$/,''),u:URL.createObjectURL(f)}));mlist();if(mi<0)pl2(0);e.target.value=''};
+let sT;$('sl2').onchange=e=>{clearTimeout(sT);const m=+e.target.value;if(m){sT=setTimeout(()=>{au.pause();$('fr').src='about:blank';toast('Sleep timer: stopped')},m*60000);toast('Sleep timer '+m+' min')}};
+$('ylb').onclick=()=>{const m=($('ylu').value.match(/[?&]list=([\w-]+)/)||[])[1];if(!m){toast('Paste a valid playlist link');return}au.pause();$('yt').href='https://www.youtube.com/playlist?list='+m;$('fr').src='https://www.youtube-nocookie.com/embed/videoseries?list='+m+'&rel=0&playsinline=1';$('nt').textContent='Your YouTube playlist';$('na').textContent='Use the next button inside the video';window.scrollTo({top:0,behavior:'smooth'})};
+const PLS=[["Most Popular Haryanvi Songs All Time","Nav Haryanvi",510,"PLUtf0PAkJEq8qqm_vqz5_x7WE4GsH6l8Y"],["Latest Top 50 Haryanvi Songs 2026","TrackLyn",54,"PLqNmznOlOd1wsCgVL3ql_ggA4iprBBxDJ"],["Top 50 Haryanvi Songs 2025","Roushan Raj",69,"PLrtvJwFNtA_SmGn822XvODQYLmLW6YB-6"],["Popular Haryanvi Song 2025","Nav Haryanvi",38,"PLUtf0PAkJEq9qlPnepKUqabPHMDGG5sqv"],["Popular Haryanvi Song 2024","Nav Haryanvi",40,"PLUtf0PAkJEq_xO7z6E_7HqV3OhJtAUdn4"],["Popular Haryanvi Song 2024","GSC MUSIC",46,"PLiSMtO5CKy_2lpu_sCevIcHehBBaoiy0Z"],["Popular Haryanvi Song 2023","Nav Haryanvi",32,"PLUtf0PAkJEq_I2PLh6aYf6cfnuLdqzW38"],["Latest Haryanvi Songs","Filmy",26,"PLDVNCilPvC4Xt-ZQYr8hlXTF_3j6T2Egx"],["Filmy Haryanvi Playlist","Gsshsjsgsf",16,"PLOokCBmMeP2aXYVSME4XjXNycWsBO08WC"],["Bairan · Haryanvi Romantic Songs","TOP NOTCH",21,"PLM9icwZsTGjmRI_djMqyoWEQQ-BtxBptm"],["Yaari · Masoom Sharma Hits","Haryanvi & Love Songs",0,"PLEGmrLqbpWRu3kmXsWee2zZowtr48eVHE"]];
+PLS.forEach((p,i)=>{const d=document.createElement('div');d.className='card';d.style.cursor='pointer';d.innerHTML='<div class="cv" style="width:100%;height:70px;margin-bottom:12px;font-size:26px"></div><h3 style="font:700 16px/1.3 \'Space Grotesk\';margin:0 0 4px"></h3><div class="ta"></div>';const v=d.querySelector('.cv');v.style.background='linear-gradient(135deg,'+C[i%8]+',#1c1712)';v.textContent='▶';d.querySelector('h3').textContent=p[0];d.querySelector('.ta').textContent=p[1]+(p[2]?' · '+p[2]+' songs':'');d.onclick=()=>{$('ylu').value='https://www.youtube.com/playlist?list='+p[3];$('ylb').onclick();$('nt').textContent=p[0];$('na').textContent=p[1]};$('pg').appendChild(d)});
+status();play(0,false);
+</script>
+</body>
+</html>
